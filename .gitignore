@@ -1,0 +1,12 @@
+# Backend
+backend/node_modules/
+backend/.env
+
+# Frontend
+frontend/vite-project/node_modules/
+
+# Build files
+dist/
+
+# Logs
+*.log
