@@ -14,7 +14,7 @@ function ForgotPassword() {
         try {
 
             await axios.post(
-                'http://localhost:8000/api/forgotpassword',
+                'https://jwt-authentication-project-production.up.railway.app/api/forgotpassword',
                 { email }
             )
 

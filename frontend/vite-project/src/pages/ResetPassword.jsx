@@ -22,7 +22,7 @@ function ResetPassword() {
         try {
 
             await axios.post(
-                'http://localhost:8000/api/resetpassword',
+                'https://jwt-authentication-project-production.up.railway.app/api/resetpassword',
                 {
                     email,
                     otp,

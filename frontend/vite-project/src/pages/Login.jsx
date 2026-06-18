@@ -18,7 +18,7 @@ function Login() {
 
             const res =
                 await axios.post(
-                    'http://localhost:8000/api/login',
+                    'https://jwt-authentication-project-production.up.railway.app/api/login',
                     {
                         email,
                         password

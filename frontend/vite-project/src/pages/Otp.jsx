@@ -19,7 +19,7 @@ function Otp() {
         try {
 
             await axios.post(
-                'http://localhost:8000/api/verifyotp',
+                'https://jwt-authentication-project-production.up.railway.app/api/verifyotp',
                 {
                     email,
                     otp
