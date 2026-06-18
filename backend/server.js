@@ -20,8 +20,17 @@ mongoose.connect(process.env.MONGO_URI)
 .then(() => console.log('MongoDB Connected'))
 .catch(err => console.log(err))
 
+
+app.get('/', (req, res) => {
+  res.send('Backend Running');
+});
 app.use('/api', authRoutes)
 
-app.listen(process.env.PORT, () => {
-    console.log(`Server Running On Port ${process.env.PORT}`)
-})
+// app.listen(process.env.PORT, () => {
+//     console.log(`Server Running On Port ${process.env.PORT}`)
+// })
+const PORT = process.env.PORT || 8000;
+
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`Server Running On Port ${PORT}`);
+});
