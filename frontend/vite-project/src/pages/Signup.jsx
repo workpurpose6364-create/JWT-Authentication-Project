@@ -11,32 +11,63 @@ function Signup() {
         email: '',
         password: ''
     })
-
     const submit = async () => {
 
-        try {
+    try {
 
-            await axios.post(
-                'http://localhost:8000/api/signup',
-                data
-            )
+        const res = await axios.post(
+            'https://jwt-authentication-project-production.up.railway.app/api/signup',
+            data
+        )
 
-            localStorage.setItem(
-                'email',
-                data.email
-            )
+        console.log(res.data)
+ 
+        localStorage.setItem(
+            'email',
+            data.email
+        )
 
-            alert('OTP Sent')
+        alert('OTP Sent')
 
-            navigate('/otp')
+        navigate('/otp')
 
-        }
-
-        catch {
-
-            alert('Error')
-        }
     }
+
+    catch (error) {
+
+        console.log(error)
+        console.log(error.response)
+        console.log(error.response?.data)
+
+        alert('Error')
+    }
+}
+
+    // const submit = async () => {
+
+    //     try {
+
+    //         await axios.post(
+    //             'http://localhost:8000/api/signup',
+    //             data
+    //         )
+
+    //         localStorage.setItem(
+    //             'email',
+    //             data.email
+    //         )
+
+    //         alert('OTP Sent')
+
+    //         navigate('/otp')
+
+    //     }
+
+    //     catch {
+
+    //         alert('Error')
+    //     }
+    // }
 
     return (
 

@@ -13,38 +13,85 @@ const transporter = nodemailer.createTransport({
         pass: process.env.EMAIL_PASS
     }
 })
-
 const signup = async (req, res) => {
 
-    const { username, email, password } = req.body
+    try {
 
-    const existed = await User.findOne({ email })
+        const { username, email, password } = req.body
 
-    if (existed) {
-        return res.send('User Already Exists')
+        console.log("Email received:", email)
+
+        const existed = await User.findOne({ email })
+
+        if (existed) {
+            return res.send('User Already Exists')
+        }
+
+        const hashedPassword =
+            await bcrypt.hash(password, 10)
+
+        const otp =
+            Math.floor(100000 + Math.random() * 900000)
+
+        otpStore[email] = {
+            otp,
+            username,
+            password: hashedPassword
+        }
+
+        const info = await transporter.sendMail({
+            from: process.env.EMAIL_USER,
+            to: email,
+            subject: 'OTP Verification',
+            text: `Your OTP is ${otp}`
+        })
+
+        console.log("OTP:", otp)
+        console.log("Mail sent successfully")
+        console.log(info)
+
+        res.send('OTP Sent')
+
+    } catch (error) {
+
+        console.log("Signup Error:")
+        console.log(error)
+
+        res.status(500).send(error.message)
     }
-
-    const hashedPassword =
-        await bcrypt.hash(password, 10)
-
-    const otp =
-        Math.floor(100000 + Math.random() * 900000)
-
-    otpStore[email] = {
-        otp,
-        username,
-        password: hashedPassword
-    }
-
-    await transporter.sendMail({
-        from: process.env.EMAIL_USER,
-        to: email,
-        subject: 'OTP Verification',
-        text: `Your OTP is ${otp}`
-    })
-
-    res.send('OTP Sent')
 }
+
+// const signup = async (req, res) => {
+
+//     const { username, email, password } = req.body
+
+//     const existed = await User.findOne({ email })
+
+//     if (existed) {
+//         return res.send('User Already Exists')
+//     }
+
+//     const hashedPassword =
+//         await bcrypt.hash(password, 10)
+
+//     const otp =
+//         Math.floor(100000 + Math.random() * 900000)
+
+//     otpStore[email] = {
+//         otp,
+//         username,
+//         password: hashedPassword
+//     }
+
+//     await transporter.sendMail({
+//         from: process.env.EMAIL_USER,
+//         to: email,
+//         subject: 'OTP Verification',
+//         text: `Your OTP is ${otp}`
+//     })
+
+//     res.send('OTP Sent')
+// }
 
 const verifyOtp = async (req, res) => {
 
