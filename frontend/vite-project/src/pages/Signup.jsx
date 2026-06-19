@@ -16,7 +16,7 @@ function Signup() {
     try {
 
         const res = await axios.post(
-            'https://jwt-authentication-project-production.up.railway.app/api/signup',
+            'http://localhost:8000/api/signup',
             data
         )
 
